@@ -1,0 +1,106 @@
+{
+  "mode": "train",
+  "method": "dqn",
+  "model_version": "psc_uav_final_model_ppo_v11_per_user_slot_ee_deadline_energy",
+  "users": 3,
+  "user_positions": [
+    [
+      118.0,
+      55.0
+    ],
+    [
+      143.0,
+      20.0
+    ],
+    [
+      100.0,
+      28.0
+    ]
+  ],
+  "seed": 42,
+  "learning_rate": 0.0003,
+  "discrete_actions": 5,
+  "dqn_config": {
+    "hidden_size": 64,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "action_count": 5,
+    "partial_local_share": 0.2,
+    "full_offload_rho": 0.5,
+    "replay_capacity": 30000,
+    "batch_size": 64,
+    "replay_warmup": 256,
+    "update_interval_steps": 4,
+    "target_update_interval_steps": 500,
+    "epsilon_min": 0.05,
+    "epsilon_decay_fraction": 0.8
+  },
+  "episodes": 10000,
+  "episode_source": "config.ExperimentConfig.num_episodes",
+  "resource_blocks_per_band": 8,
+  "bandwidth_Hz": 2600000.0,
+  "environment": {
+    "k_users": 3,
+    "n_slots": 20,
+    "slot_duration": 0.5,
+    "area_x": 200.0,
+    "area_y": 130.0,
+    "uav_altitude": 60.0,
+    "uav_start": [
+      40.0,
+      110.0
+    ],
+    "uav_goal": [
+      180.0,
+      30.0
+    ],
+    "max_uav_speed": 22.0,
+    "max_uav_acceleration": 5.0,
+    "max_uav_deviation": 22.0,
+    "bs_position": [
+      280.0,
+      170.0
+    ],
+    "gd_positions": [
+      [
+        118.0,
+        55.0
+      ],
+      [
+        143.0,
+        20.0
+      ],
+      [
+        100.0,
+        28.0
+      ]
+    ],
+    "d_min": 550000.0,
+    "d_max": 1250000.0,
+    "bandwidth": 2600000.0,
+    "n_rbs": 8,
+    "g0": 0.0001,
+    "rician_factor": 10.0,
+    "noise_psd": 3.9810717055e-21,
+    "p_max": 0.2,
+    "cycles_per_bit": 800.0,
+    "gd_frequency": 1200000000.0,
+    "bs_frequency": 14000000000.0,
+    "uav_frequency": 12000000000.0,
+    "kappa_gd": 1e-28,
+    "kappa_bs": 2e-29,
+    "kappa_uav": 8e-29,
+    "eta_bs_min": 0.08,
+    "eta_uav_min": 0.08,
+    "rho_min": 0.3,
+    "compression_boundary": 0.65,
+    "compression_slope_high": -0.15,
+    "compression_intercept_high": 0.18,
+    "compression_slope_low": -0.45,
+    "compression_intercept_low": 0.375,
+    "reward_scale": 1e-06,
+    "timeout_penalty": 10.5,
+    "inactive_rb_score": -0.15,
+    "seed": 42
+  }
+}

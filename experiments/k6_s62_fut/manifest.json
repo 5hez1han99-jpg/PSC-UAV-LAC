@@ -1,0 +1,140 @@
+{
+  "reference_ras": {
+    "policy": "independent_standard_normal_v1",
+    "action_space": "full raw vector before env.decode_action, including motion",
+    "draw": "independent N(0,1) per component and slot, cast to float32",
+    "action_seed_offset": 991,
+    "seed_rule": "environment episode seed + action_seed_offset"
+  },
+  "mode": "train",
+  "method": "trajectory_ablation",
+  "model_version": "psc_uav_final_model_ppo_v11_per_user_slot_ee_deadline_energy",
+  "users": 6,
+  "user_positions": [
+    [
+      118.0,
+      55.0
+    ],
+    [
+      143.0,
+      20.0
+    ],
+    [
+      100.0,
+      28.0
+    ],
+    [
+      80.0,
+      48.0
+    ],
+    [
+      45.0,
+      76.0
+    ],
+    [
+      60.0,
+      32.0
+    ]
+  ],
+  "seed": 62,
+  "actor_lr": 0.0001,
+  "critic_lr": 0.0008,
+  "ppo_config": {
+    "hidden_size": 128,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_ratio": 0.2,
+    "actor_lr": 0.0001,
+    "critic_lr": 0.0008,
+    "train_epochs": 10,
+    "minibatch_size": 128,
+    "max_grad_norm": 0.5,
+    "target_kl": 0.5,
+    "initial_log_std": 0.4700036292,
+    "final_log_std": -1.897119985,
+    "exploration_decay_episodes": 8000,
+    "seed": 63
+  },
+  "initialization": "random",
+  "episodes": 10000,
+  "episode_source": "config.ExperimentConfig.num_episodes",
+  "resource_blocks_per_band": 8,
+  "bandwidth_Hz": 2600000.0,
+  "trajectory_action": "learned output removed, motion logit fixed at -20",
+  "environment": {
+    "k_users": 6,
+    "n_slots": 20,
+    "slot_duration": 0.5,
+    "area_x": 200.0,
+    "area_y": 130.0,
+    "uav_altitude": 60.0,
+    "uav_start": [
+      40.0,
+      110.0
+    ],
+    "uav_goal": [
+      180.0,
+      30.0
+    ],
+    "max_uav_speed": 22.0,
+    "max_uav_acceleration": 5.0,
+    "max_uav_deviation": 22.0,
+    "bs_position": [
+      280.0,
+      170.0
+    ],
+    "gd_positions": [
+      [
+        118.0,
+        55.0
+      ],
+      [
+        143.0,
+        20.0
+      ],
+      [
+        100.0,
+        28.0
+      ],
+      [
+        80.0,
+        48.0
+      ],
+      [
+        45.0,
+        76.0
+      ],
+      [
+        60.0,
+        32.0
+      ]
+    ],
+    "d_min": 550000.0,
+    "d_max": 1250000.0,
+    "bandwidth": 2600000.0,
+    "n_rbs": 8,
+    "g0": 0.0001,
+    "rician_factor": 10.0,
+    "noise_psd": 3.9810717055e-21,
+    "p_max": 0.2,
+    "cycles_per_bit": 800.0,
+    "gd_frequency": 1200000000.0,
+    "bs_frequency": 14000000000.0,
+    "uav_frequency": 12000000000.0,
+    "kappa_gd": 1e-28,
+    "kappa_bs": 2e-29,
+    "kappa_uav": 8e-29,
+    "eta_bs_min": 0.08,
+    "eta_uav_min": 0.08,
+    "rho_min": 0.3,
+    "compression_boundary": 0.65,
+    "compression_slope_high": -0.15,
+    "compression_intercept_high": 0.18,
+    "compression_slope_low": -0.45,
+    "compression_intercept_low": 0.375,
+    "reward_scale": 1e-06,
+    "timeout_penalty": 10.5,
+    "inactive_rb_score": -0.15,
+    "seed": 62
+  }
+}
